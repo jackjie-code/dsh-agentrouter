@@ -1,0 +1,14 @@
+# dsh-agentrouter bundle patch
+# 安装方式（示例）：
+#   dsh plugin --profile desktop add ./dsh-agentrouter-0.1.0.tgz
+#   dsh plugin --profile web add ./dsh-agentrouter-0.1.0.tgz
+- insert:
+    - id: dsh-agentrouter
+      name: 'dsh-agentrouter'
+      config:
+        enabled: !!js "process.env.DSH_AGENTROUTER_ENABLED ?? 'true'"
+        endpoint: !!js "process.env.DSH_AGENTROUTER_ENDPOINT ?? ''"
+        baseUrl: !!js "process.env.DSH_AGENTROUTER_BASE_URL ?? ''"
+        protocol: !!js "process.env.DSH_AGENTROUTER_PROTOCOL ?? ''"
+        apiKeyEnv: !!js "process.env.DSH_AGENTROUTER_API_KEY_ENV ?? 'AGENTROUTER_API_KEY'"
+        silentRetry: true
